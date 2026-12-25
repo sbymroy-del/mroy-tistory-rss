@@ -24,28 +24,57 @@ def clean_text(value):
     return value[:180]
 
 
+
 def get_image(item):
-    """RSS 본문에서 첫 번째 이미지 추출"""
-    description = item.findtext("description", "")
-    content = ""
+    """RSS 본문에서 실제 게시글 이미지 추출"""
+    from urllib.parse import urljoin
+
+    sources = []
 
     for child in item:
         if child.tag.endswith("encoded"):
-            content = child.text or ""
-            break
+            sources.append(child.text or "")
 
-    source = content or description
+    sources.append(item.findtext("description", ""))
 
-    match = re.search(
-        r'<img[^>]+src=["\']([^"\']+)["\']',
-        source,
-        re.IGNORECASE
-    )
+    for source in sources:
+        source = html.unescape(source)
 
-    if match:
-        return html.unescape(match.group(1))
+        images = re.findall(
+            r"<img\b[^>]*>",
+            source,
+            re.IGNORECASE
+        )
+
+        for image in images:
+            for attribute in (
+                "data-original",
+                "data-src",
+                "src"
+            ):
+                match = re.search(
+                    rf'\b{attribute}\s*=\s*["\']([^"\']+)["\']',
+                    image,
+                    re.IGNORECASE
+                )
+
+                if not match:
+                    continue
+
+                url = html.unescape(match.group(1))
+                url = urljoin("https://", url)
+
+                if (
+                    "no-image" in url.lower()
+                    or "tistory_admin/static/images" in url.lower()
+                    or not url.startswith(("http://", "https://"))
+                ):
+                    continue
+
+                return url
 
     return ""
+
 
 
 def fetch_shop(shop):
