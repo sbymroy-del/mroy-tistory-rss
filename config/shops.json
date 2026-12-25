@@ -1,0 +1,35 @@
+
+{
+  "shops": [
+    {
+      "id": "igaja-sindorim",
+      "name": "이가자헤어비스 신도림점",
+      "rss": ""
+    },
+    {
+      "id": "igaja-guro",
+      "name": "이가자헤어비스 NC구로점",
+      "rss": ""
+    },
+    {
+      "id": "igaja-sookmyung",
+      "name": "이가자헤어비스 숙대입구역점",
+      "rss": ""
+    },
+    {
+      "id": "igaja-ilsan",
+      "name": "프리미엄이가자 일산차병원점",
+      "rss": ""
+    },
+    {
+      "id": "vogue-sindorim",
+      "name": "보그헤어 신도림역점",
+      "rss": ""
+    },
+    {
+      "id": "vogue-mokdong",
+      "name": "보그헤어 목동점",
+      "rss": ""
+    }
+  ]
+}
