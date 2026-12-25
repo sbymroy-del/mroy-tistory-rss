@@ -25,8 +25,9 @@ def clean_text(value):
 
 
 
+
 def get_image(item):
-    """RSS 본문에서 실제 게시글 이미지 추출"""
+    """티스토리 RSS에서 실제 게시글 이미지 추출"""
     from urllib.parse import urljoin
 
     sources = []
@@ -40,40 +41,36 @@ def get_image(item):
     for source in sources:
         source = html.unescape(source)
 
-        images = re.findall(
-            r"<img\b[^>]*>",
-            source,
-            re.IGNORECASE
-        )
+        # 티스토리 본문 이미지의 원본 주소 우선
+        patterns = [
+            r'<figure\b[^>]*\bdata-url=["\']([^"\']+)["\']',
+            r'\bdata-phocus=["\']([^"\']+)["\']',
+            r'<img\b[^>]*\bdata-original=["\']([^"\']+)["\']',
+            r'<img\b[^>]*\bdata-src=["\']([^"\']+)["\']',
+            r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']'
+        ]
 
-        for image in images:
-            for attribute in (
-                "data-original",
-                "data-src",
-                "src"
+        for pattern in patterns:
+            for match in re.finditer(
+                pattern, source, re.IGNORECASE
             ):
-                match = re.search(
-                    rf'\b{attribute}\s*=\s*["\']([^"\']+)["\']',
-                    image,
-                    re.IGNORECASE
-                )
-
-                if not match:
-                    continue
-
                 url = html.unescape(match.group(1))
-                url = urljoin("https://", url)
+                url = urljoin(
+                    "https://lkjsin.tistory.com/",
+                    url
+                )
 
                 if (
                     "no-image" in url.lower()
                     or "tistory_admin/static/images" in url.lower()
-                    or not url.startswith(("http://", "https://"))
                 ):
                     continue
 
-                return url
+                if url.startswith(("https://", "http://")):
+                    return url
 
     return ""
+
 
 
 
