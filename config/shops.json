@@ -2,35 +2,34 @@
 {
   "shops": [
     {
-      "id": "igaja-sindorim",
+      "id": "leekaja-sindorim",
       "name": "이가자헤어비스 신도림점",
       "rss": "https://lkjsin.tistory.com/rss"
     },
     {
-      "id": "igaja-guro",
+      "id": "leekaja-guro",
       "name": "이가자헤어비스 NC구로점",
       "rss": "https://lkjguronc.tistory.com/rss"
     },
     {
-      "id": "igaja-sookmyung",
-      "name": "이가자헤어비스 숙대입구역점",
-      "rss": "https://mystory7316.tistory.com/rss"
+  "id": "leekaja-sukdae",
+  "name": "이가자헤어비스 숙대입구역점",
+  "rss": "https://mystory7316.tistory.com/rss"
     },
     {
-      "id": "igaja-ilsan",
+      "id": "leekaja-ilsan",
       "name": "프리미엄이가자 일산차병원점",
       "rss": "https://lkjcha02.tistory.com/rss"
     },
     {
-      "id": "vogue-sindorim",
+      "id": "vog-sindorim",
       "name": "보그헤어 신도림역점",
       "rss": "https://vogsindorim.tistory.com/rss"
     },
     {
-      "id": "vogue-mokdong",
+      "id": "vog-mokdong",
       "name": "보그헤어 목동점",
       "rss": "https://voghairmokdong.tistory.com/rss"
     }
   ]
 }
-
